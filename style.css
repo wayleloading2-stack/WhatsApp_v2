@@ -1,0 +1,54 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #242424;
+  font: 15px/1.45 Arial, sans-serif;
+  --line: #dedede;
+  --green: #165338;
+  --dark-green: #0c3725;
+}
+h1, h2, p { margin: 0 }
+h1 { font-size: 19px }
+h2 { font-size: 16px }
+button, input, select, textarea { font: inherit }
+a { color: var(--green); text-decoration: none }
+a:hover { text-decoration: underline }
+button {
+  background: var(--green);
+  color: #fff;
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 3px;
+  font-size: 14px;
+  cursor: pointer;
+}
+button:enabled:hover { background: var(--dark-green) }
+button:disabled { background: #355e4b; cursor: not-allowed }
+label { display: block; margin: 16px 0 5px }
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  background: white;
+  border: 1px solid #bcbcbc;
+  color: inherit;
+  border-radius: 3px;
+}
+:focus-visible { outline: 2px solid #458567; outline-offset: 1px }
+.primary { padding: 8px 17px }
+.login { width: min(335px, 88%); margin: min(18vh, 150px) auto 0 }
+.login h1 { font-size: 23px; margin-bottom: 24px }
+.login button, .dialog-content > button, .dialog-content form:not(.find) button { margin-top: 20px }
+[role=alert] { color: #a11b1b; margin-top: 12px }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.muted, small, time { color: #666; font-size: 13px; font-weight: normal }
+.muted { margin-top: 10px }
+dialog { width: min(395px, 93vw); padding: 0; border: 1px solid #bbb; border-radius: 4px }
+dialog::backdrop { background: #0005 }
+.dialog-content { padding: 20px; overflow-wrap: anywhere }
+.dialog-content .row { margin-bottom: 16px }
+dialog:has(.preview) { width: fit-content }
+.preview { display: block; max-width: 100%; max-height: 65dvh; margin-bottom: 12px }
+@media (max-width: 720px) {
+  input, select, textarea { font-size: 16px }
+}

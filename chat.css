@@ -1,0 +1,83 @@
+.chat { display: flex; height: 100dvh; max-width: 1440px; margin: auto }
+aside { flex: none; width: clamp(210px, 19vw, 260px); padding: 17px; background: #fff }
+.sidebar { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: #f7f7f7 }
+.project-name { font-size: 19px; color: var(--green); margin-bottom: 16px }
+.search { margin: 16px 0 10px }
+.search input { font-size: 14px }
+nav { flex: 1; overflow-y: auto }
+.room {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+.room[aria-current=true] { background: var(--dark-green); font-weight: bold }
+.counter { font-size: 13px; font-weight: normal; color: inherit }
+.add { margin-top: 10px }
+.profile { padding-top: 15px; border-top: 1px solid var(--line) }
+.ellipsis { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.main { display: flex; flex: 1; min-width: 0; flex-direction: column }
+header { display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-bottom: 1px solid var(--line) }
+.heading { min-width: 0; flex: 1; overflow-wrap: anywhere }
+.tools { display: flex; flex-wrap: wrap; gap: 7px }
+.conversation { flex: 1; position: relative; min-height: 0 }
+.feed { overflow-y: auto; overflow-anchor: none; position: absolute; inset: 0; padding: 10px 22px }
+.empty { text-align: center; margin: 35px auto; color: #666 }
+.empty button { margin: 12px auto }
+.date, .older { display: block; text-align: center; margin: 7px auto; font-size: 13px }
+.date { color: #666 }
+.message { padding: 8px 0; overflow-wrap: anywhere }
+.sender, .actions, .composer, .editing, .member, .find { display: flex; align-items: center; gap: 10px }
+.sender { flex-wrap: wrap; margin-bottom: 2px; row-gap: 2px }
+.actions { margin-left: auto; opacity: 0 }
+.actions button { font-size: 13px; padding: 3px 7px }
+.message:hover .actions, .actions:focus-within { opacity: 1 }
+.bubble > span, article p { white-space: pre-wrap }
+.down { position: absolute; bottom: 8px; right: 12px }
+.thumb, .thumb:enabled:hover { padding: 0; background: transparent }
+.thumb { display: block; margin: 5px 0; max-width: 100% }
+.thumb img { display: block; width: 260px; max-width: 100%; height: 160px; object-fit: contain; object-position: left }
+.attachment { overflow-wrap: anywhere; font-size: 14px }
+.attachment small { white-space: nowrap }
+.download { text-decoration: underline }
+footer { padding: 14px 20px; border-top: 1px solid var(--line) }
+textarea { flex: 1; resize: none; field-sizing: content; max-height: 120px }
+.editing { margin-bottom: 10px; font-size: 14px }
+.details { border-left: 1px solid var(--line); overflow-y: auto; font-size: 14px }
+.details .row { margin-bottom: 10px }
+.details .row button { font-size: 20px; line-height: 1; padding: 3px 7px }
+.details h2 span { font-size: 14px; color: #666; font-weight: normal }
+.member { padding: 5px 0 }
+.online, .offline { flex: none; width: 7px; height: 7px; background: #258451; border-radius: 50% }
+.offline { background: #bbb }
+.files-title { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 15px }
+.compact { margin-top: 10px }
+article { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 14px; overflow-wrap: anywhere }
+.toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 95vw; background: white; border: 1px solid #bbb; padding: 10px }
+.toast button { margin-left: 12px }
+.mobile, .overlay { display: none }
+@media (hover: none) { .actions { opacity: 1 } }
+@media (max-width: 1079px) {
+  .details, .overlay { position: fixed; inset: 0 0 0 auto; z-index: 3 }
+  .details { width: min(280px, 88vw) }
+  .overlay, .overlay:enabled:hover { display: block; width: 100%; background: #0003; padding: 0; z-index: 2 }
+}
+@media (max-width: 720px) {
+  .sidebar { display: none; position: fixed; inset: 0 auto 0 0; width: min(285px, 88vw); z-index: 4 }
+  .menu-open .sidebar, .mobile { display: flex }
+  .overlay.left { z-index: 4 }
+  header { flex-wrap: wrap; padding: 10px 13px; gap: 8px }
+  header .mobile { order: 1 }
+  .tools { order: 2; width: 100%; justify-content: space-between; gap: 5px; flex-wrap: wrap }
+  .tools button { flex: auto; font-size: 13px; padding: 6px }
+  .feed { padding: 8px 13px }
+  .actions { opacity: 1 }
+  footer { padding: 10px }
+  .composer { gap: 7px }
+  .composer button { font-size: 13px; padding: 9px }
+}
